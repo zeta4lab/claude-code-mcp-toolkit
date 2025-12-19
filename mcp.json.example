@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "memo": {
+    "zeta": {
       "command": "python3",
       "args": ["/Users/username/.claude/mcp-scripts/memory-bridge.py"]
     }

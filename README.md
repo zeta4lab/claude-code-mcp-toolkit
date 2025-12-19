@@ -27,7 +27,7 @@ chmod +x ~/.claude/mcp-scripts/memory-bridge.py
 ```json
 {
   "mcpServers": {
-    "memo": {
+    "zeta": {
       "command": "python3",
       "args": ["~/.claude/mcp-scripts/memory-bridge.py"]
     }

@@ -37,7 +37,7 @@ fi
 cat > "$MCP_CONFIG" << EOF
 {
   "mcpServers": {
-    "memo": {
+    "zeta": {
       "command": "python3",
       "args": ["$MCP_DIR/memory-bridge.py"]
     }
@@ -49,4 +49,4 @@ echo "✓ $MCP_CONFIG 설정 완료"
 echo ""
 echo "✅ 설치 완료!"
 echo ""
-echo "Claude Code를 재시작하면 memo MCP 서버가 활성화됩니다."
+echo "Claude Code를 재시작하면 zeta MCP 서버가 활성화됩니다."
