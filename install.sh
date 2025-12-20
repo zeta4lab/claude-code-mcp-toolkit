@@ -17,7 +17,12 @@ cp "$SCRIPT_DIR/memory-bridge.py" "$MCP_DIR/"
 chmod +x "$MCP_DIR/memory-bridge.py"
 echo "✓ memory-bridge.py 설치 완료"
 
-# 3. ~/.mcp.json 설정
+# 3. statusline.sh 복사
+cp "$SCRIPT_DIR/statusline.sh" "$HOME/.claude/"
+chmod +x "$HOME/.claude/statusline.sh"
+echo "✓ statusline.sh 설치 완료"
+
+# 4. ~/.mcp.json 설정
 if [ -f "$MCP_CONFIG" ]; then
     echo "⚠️  $MCP_CONFIG 파일이 이미 존재합니다."
     echo "   기존 설정을 백업하고 덮어쓰시겠습니까? (y/N)"

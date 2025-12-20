@@ -1,11 +1,18 @@
 # Claude Code MCP Config
 
-Claude Code에서 사용하는 MCP 서버 설정입니다.
+Claude Code에서 사용하는 MCP 서버 설정 및 유틸리티입니다.
 
 ## 구성
 
 - **memory-bridge.py**: MCP stdio 프로토콜을 HTTP API로 변환하는 브릿지 스크립트
+- **statusline.sh**: Claude Code 상태바 커스터마이징 스크립트
 - **mcp.json.example**: Claude Code MCP 설정 예시
+
+### statusline.sh 기능
+- 현재 모델 표시 (Opus/Sonnet)
+- 현재 디렉토리 및 Git 브랜치
+- Think 모드 상태 (ON/OFF)
+- 컨텍스트 사용률 (%)
 
 ## 설치 방법
 
