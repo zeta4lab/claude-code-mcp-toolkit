@@ -1,4 +1,4 @@
-# Claude Code MCP Config
+# Claude Code MCP Toolkit
 
 Claude Code에서 사용하는 MCP 서버 설정 및 유틸리티입니다.
 

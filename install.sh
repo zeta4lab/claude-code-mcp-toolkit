@@ -1,5 +1,5 @@
 #!/bin/bash
-# Claude MCP Config 설치 스크립트
+# Claude Code MCP Toolkit 설치 스크립트
 
 set -e
 
@@ -7,7 +7,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 MCP_DIR="$HOME/.claude/mcp-scripts"
 MCP_CONFIG="$HOME/.mcp.json"
 
-echo "🔧 Claude MCP Config 설치 중..."
+echo "🔧 Claude Code MCP Toolkit 설치 중..."
 
 # 1. MCP 스크립트 디렉토리 생성
 mkdir -p "$MCP_DIR"
