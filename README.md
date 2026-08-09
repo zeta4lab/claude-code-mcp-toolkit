@@ -79,9 +79,9 @@ TLS 인증서 검증은 기본적으로 활성화됩니다. 자체 서명 인증
 
 ## 라이선스
 
-Apache License 2.0
+[Apache License 2.0](LICENSE)
 
-Copyright 2026 제타포랩(zeta4lab)
+Copyright 2026 **제타포랩(zeta4lab)**
 
-대표: 최강유
-https://zeta4.net
+- 대표: 최강유
+- https://zeta4.net
