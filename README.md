@@ -76,3 +76,12 @@ TLS 인증서 검증은 기본적으로 활성화됩니다. 자체 서명 인증
 - Python 3.x (표준 라이브러리만 사용)
 - Claude Code CLI
 - 접근 가능한 MCP 메모리 서버와 인증 토큰
+
+## 라이선스
+
+Apache License 2.0
+
+Copyright 2026 제타포랩(zeta4lab)
+
+대표: 최강유
+https://zeta4.net
