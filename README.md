@@ -36,24 +36,34 @@ chmod +x ~/.claude/mcp-scripts/memory-bridge.py
   "mcpServers": {
     "zeta": {
       "command": "python3",
-      "args": ["~/.claude/mcp-scripts/memory-bridge.py"]
+      "args": ["/absolute/path/to/.claude/mcp-scripts/memory-bridge.py"],
+      "env": {
+        "MCP_MEMORY_SERVER": "https://memory.example.com",
+        "MCP_MEMORY_TOKEN": "replace-with-your-token"
+      }
     }
   }
 }
 ```
 
-> **참고**: `args`의 경로를 실제 사용자 홈 디렉토리로 변경하세요.
-> 예: `/Users/username/.claude/mcp-scripts/memory-bridge.py`
+> **참고**: `args`의 경로를 실제 절대 경로로 변경하세요.
 
-### 3. 환경변수 설정 (선택사항)
+### 3. 환경변수 설정
 
-기본 서버 대신 다른 메모리 서버를 사용하려면:
+메모리 서버 주소와 인증 토큰은 필수입니다. 셸 환경에서 설정하려면:
 
 ```bash
-export MCP_MEMORY_SERVER="https://your-server-ip"
-export MCP_MEMORY_TOKEN="your-token"
-export MCP_SKIP_SSL_VERIFY="true"  # 자체 서명 인증서 사용 시
+export MCP_MEMORY_SERVER="https://memory.example.com"
+export MCP_MEMORY_TOKEN="replace-with-your-token"
 ```
+
+TLS 인증서 검증은 기본적으로 활성화됩니다. 자체 서명 인증서를 사용하는 신뢰할 수 있는 개발 환경에서만 `MCP_SKIP_SSL_VERIFY=true`를 명시적으로 설정하세요.
+
+## 보안
+
+- 실제 서버 주소나 인증 토큰을 저장소에 커밋하지 마세요.
+- 토큰은 환경변수 또는 별도의 비밀 관리 도구로 전달하세요.
+- 공개 저장소에 값이 노출된 경우 파일에서 삭제하는 것만으로는 충분하지 않습니다. 토큰을 즉시 폐기하고 Git 이력에서도 제거하세요.
 
 ## 자동 설치
 
@@ -65,4 +75,4 @@ export MCP_SKIP_SSL_VERIFY="true"  # 자체 서명 인증서 사용 시
 
 - Python 3.x (표준 라이브러리만 사용)
 - Claude Code CLI
-- 메모리 서버 접근 권한 (기본: memory.example.com)
+- 접근 가능한 MCP 메모리 서버와 인증 토큰

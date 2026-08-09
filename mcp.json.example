@@ -2,7 +2,11 @@
   "mcpServers": {
     "zeta": {
       "command": "python3",
-      "args": ["/Users/username/.claude/mcp-scripts/memory-bridge.py"]
+      "args": ["/absolute/path/to/.claude/mcp-scripts/memory-bridge.py"],
+      "env": {
+        "MCP_MEMORY_SERVER": "https://memory.example.com",
+        "MCP_MEMORY_TOKEN": "replace-with-your-token"
+      }
     }
   }
 }

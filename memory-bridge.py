@@ -10,12 +10,13 @@ import os
 import ssl
 import urllib.request
 import urllib.error
+import urllib.parse
 
-# 환경변수에서 설정 읽기 (기본값 제공)
-SERVER_URL = os.environ.get("MCP_MEMORY_SERVER", "https://memory.example.com")
-API_TOKEN = os.environ.get("MCP_MEMORY_TOKEN", "replace-with-your-token")
-# 자체 서명 인증서 사용 시 SSL 검증 건너뛰기 (true/false)
-SKIP_SSL_VERIFY = os.environ.get("MCP_SKIP_SSL_VERIFY", "true").lower() == "true"
+# 연결 정보는 반드시 환경변수로 전달합니다.
+SERVER_URL = os.environ.get("MCP_MEMORY_SERVER", "").rstrip("/")
+API_TOKEN = os.environ.get("MCP_MEMORY_TOKEN", "")
+# 자체 서명 인증서가 필요한 제한적인 환경에서만 명시적으로 활성화합니다.
+SKIP_SSL_VERIFY = os.environ.get("MCP_SKIP_SSL_VERIFY", "false").lower() == "true"
 
 # SSL 컨텍스트 설정
 if SKIP_SSL_VERIFY:
@@ -26,7 +27,28 @@ else:
     ssl_context = None
 
 
+def validate_configuration():
+    missing = []
+    if not SERVER_URL:
+        missing.append("MCP_MEMORY_SERVER")
+    if not API_TOKEN:
+        missing.append("MCP_MEMORY_TOKEN")
+
+    if missing:
+        return f"Required environment variable(s) missing: {', '.join(missing)}"
+
+    parsed_url = urllib.parse.urlparse(SERVER_URL)
+    if parsed_url.scheme not in {"http", "https"} or not parsed_url.netloc:
+        return "MCP_MEMORY_SERVER must be a valid HTTP(S) URL"
+
+    return None
+
+
 def send_request(method, path, data=None):
+    configuration_error = validate_configuration()
+    if configuration_error:
+        return {"error": configuration_error}
+
     url = f"{SERVER_URL}{path}"
     headers = {
         "Authorization": f"Bearer {API_TOKEN}",
@@ -82,6 +104,13 @@ def handle_tool_call(name, arguments):
 
 
 def main():
+    if SKIP_SSL_VERIFY:
+        print(
+            "Warning: TLS certificate verification is disabled. "
+            "Use MCP_SKIP_SSL_VERIFY=true only in a trusted development environment.",
+            file=sys.stderr,
+        )
+
     tools = [
         {
             "name": "memory_add",
